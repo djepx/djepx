@@ -1,8 +1,8 @@
-.testimonial{
+.testimonial {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    background-color: rgba(255, 255, 255, .05);
+    background-color: rgba(255, 255, 255, 0.05);
     padding: 50px 25px;
     width: calc((50%) - 25px);
     border-radius: 15px;
@@ -11,24 +11,24 @@
         width: 100%;
     }
 
-    & p{
+    & p {
         font-size: 14px;
     }
 }
 
-.testimonial__header{
+.testimonial__header {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.name{
+.name {
     font-size: 20px;
     font-weight: 500;
     font-family: var(--ff-poppins);
 }
 
-.tag{
+.tag {
     font-size: 12px;
     text-transform: uppercase;
     background-color: var(--clr-hot-pink);
@@ -36,4 +36,19 @@
     align-self: flex-start;
     display: inline-block;
     border-radius: 5px;
+}
+
+.testimonial__description {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    /* someone added an emoji as an image, not quite sure how but this will keep it in line with font-size */
+    & img {
+        max-width: 16px;
+    }
+
+    & li {
+        font-size: 14px;
+    }
 }

@@ -153,6 +153,10 @@ article {
     display: flex;
     flex-direction: column;
     gap: 50px;
+
+    & img {
+        max-width: 100%;
+    }
 }
 
 .section__banner {
