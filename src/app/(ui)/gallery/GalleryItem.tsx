@@ -74,7 +74,16 @@ export default function GalleryItem({
                 <div
                     className={`${styles.img__wrapper} ${styles.interior__img}`}
                 >
-                    <ModalImage small={medium_image} large={large_image} />
+                    <ModalImage
+                        small={medium_image}
+                        large={
+                            large_image
+                                ? `/api/image?url=${encodeURIComponent(
+                                      large_image
+                                  )}`
+                                : undefined
+                        }
+                    />
                     {/*<a href={large_image} target="_blank">
                         <img src={medium_image} alt="" loading="lazy" />
                     </a>*/}
