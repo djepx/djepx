@@ -5,8 +5,6 @@
 import ModalImage from "react-modal-image";
 import Link from "next/link";
 
-import deleteAfterString from "@/app/(utility)/strings";
-
 import styles from "./gallery.module.css";
 
 interface Props {
@@ -30,21 +28,20 @@ export default function GalleryItem({
         medium_image = "";
 
     if (interior === true) {
-        const image_url_base = deleteAfterString(
-            img_object.ThumbnailUrl,
-            "/Th/"
-        );
+        const thumbnail = img_object.ThumbnailUrl;
 
-        if (img_object.OriginalHeight / img_object.OriginalWidth > 1) {
-            medium_image = image_url_base.replace("/Th/", "/XL/");
-            medium_image = medium_image + img_object.FileName + "-XL.jpg";
-        } else {
-            medium_image = image_url_base.replace("/Th/", "/S/");
-            medium_image = medium_image + img_object.FileName + "-S.jpg";
-        }
+        const mediumSize =
+            img_object.OriginalHeight / img_object.OriginalWidth > 1
+                ? "XL"
+                : "S";
 
-        large_image = image_url_base.replace("/Th/", "/X5/");
-        large_image = large_image + img_object.FileName + "-X5.jpg";
+        medium_image = thumbnail
+            .replace("/Th/", `/${mediumSize}/`)
+            .replace(/-Th\.jpg$/i, `-${mediumSize}.jpg`);
+
+        large_image = thumbnail
+            .replace("/Th/", "/X5/")
+            .replace(/-Th\.jpg$/i, "-X5.jpg");
     }
 
     const display_date = date ? new Date(date) : undefined;
