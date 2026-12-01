@@ -75,7 +75,13 @@ export default function GalleryItem({
                     className={`${styles.img__wrapper} ${styles.interior__img}`}
                 >
                     <ModalImage
-                        small={medium_image}
+                        small={
+                            medium_image
+                                ? `/api/image?url=${encodeURIComponent(
+                                      medium_image
+                                  )}`
+                                : ""
+                        }
                         large={
                             large_image
                                 ? `/api/image?url=${encodeURIComponent(
